@@ -3,9 +3,11 @@
 name: Update profile
 
 on:
-  schedule:
-    - cron: "17 6 * * *"              # daily at 06:17 …
-      timezone: "America/Sao_Paulo"   # … São Paulo time
+  # Agendamento diário desligado em 02/12/2026: falhava desde 18/11 por falta dos
+  # segredos PROFILE_ACCOUNTS / TOKEN_1..3. Para religar, cadastre os segredos e devolva:
+  # schedule:
+  #   - cron: "17 6 * * *"              # daily at 06:17 …
+  #     timezone: "America/Sao_Paulo"   # … São Paulo time
   workflow_dispatch:
   push:
     branches: [main]
