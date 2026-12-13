@@ -3,11 +3,9 @@
 name: Update profile
 
 on:
-  # Agendamento diário desligado em 02/12/2026: falhava desde 18/11 por falta dos
-  # segredos PROFILE_ACCOUNTS / TOKEN_1..3. Para religar, cadastre os segredos e devolva:
-  # schedule:
-  #   - cron: "17 6 * * *"              # daily at 06:17 …
-  #     timezone: "America/Sao_Paulo"   # … São Paulo time
+  schedule:
+    - cron: "17 6 * * *"              # daily at 06:17 …
+      timezone: "America/Sao_Paulo"   # … São Paulo time
   workflow_dispatch:
   push:
     branches: [main]
@@ -38,9 +36,9 @@ jobs:
       - name: Fetch data
         env:
           PROFILE_ACCOUNTS: ${{ secrets.PROFILE_ACCOUNTS }}
-          TOKEN_1: ${{ secrets.TOKEN_1 }}
-          TOKEN_2: ${{ secrets.TOKEN_2 }}
-          TOKEN_3: ${{ secrets.TOKEN_3 }}
+          TOKEN_1: ${{ secrets.GOBLINPAUL }}
+          TOKEN_2: ${{ secrets.PPLINTRACKING }}
+          TOKEN_3: ${{ secrets.AIPECORP }}
           GITHUB_TOKEN: ${{ github.token }}             # public GraphQL fallback
         run: python tools/profile/fetch.py
 
